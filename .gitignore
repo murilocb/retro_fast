@@ -36,3 +36,22 @@
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Diagnostic reports (node.js)
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Other
+/public/assets
+node_modules/
+yarn-error.log
+.byebug_history
