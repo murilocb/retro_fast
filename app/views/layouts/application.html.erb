@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Retro Fast" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Retro Fast">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-800 antialiased h-full">
+    <main>
+      <%= yield %>
+    </main>
+
+    <dialog id="turbo-confirm" class="m-auto fixed inset-0 rounded-xl shadow-2xl p-0 backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm open:animate-in open:fade-in open:zoom-in-95 backdrop:animate-in backdrop:fade-in duration-200">
+      <div class="bg-white px-6 pt-6 pb-6 min-w-[320px] max-w-sm">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 mb-4">
+          <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-center text-slate-900 mb-2">Confirmation Required</h3>
+        <p id="turbo-confirm-text" class="text-sm text-center text-slate-500">Are you sure?</p>
+      </div>
+      <div class="bg-slate-50 px-6 py-4">
+        <form method="dialog" class="flex flex-col sm:flex-row-reverse gap-2 sm:gap-3">
+          <button value="confirm" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:w-auto cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">Confirm</button>
+          <button value="cancel" class="mt-2 sm:mt-0 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 sm:w-auto cursor-pointer transition-colors">Cancel</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Toast Notification System -->
+    <div data-controller="toast" class="fixed top-0 right-0 p-6 z-[100] pointer-events-none flex flex-col gap-3 w-full max-w-sm">
+      <div data-toast-target="container" class="flex flex-col gap-3"></div>
+      
+      <template data-toast-target="template">
+        <div class="transform transition-all duration-500 translate-y-[-100%] opacity-0 pointer-events-auto rounded-xl shadow-2xl p-4 flex items-start gap-3 border backdrop-blur-md bg-white/90 border-slate-200/50">
+          <div data-toast-icon-container class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center">
+            <!-- Icons will be injected here via controller -->
+          </div>
+          <div class="flex-grow pt-0.5">
+            <p data-toast-message class="text-sm font-semibold text-slate-800 leading-tight"></p>
+          </div>
+          <button onclick="this.closest('[data-toast-root]').remove()" class="flex-shrink-0 text-slate-400 hover:text-slate-600 transition-colors">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </template>
+    </div>
+  </body>
+</html>

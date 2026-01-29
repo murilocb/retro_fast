@@ -1,0 +1,11 @@
+<%= form_with(model: [board, Card.new], id: "new_card_#{kind}", class: "relative group") do |form| %>
+  <%= form.hidden_field :kind, value: kind %>
+  <div class="flex items-center relative">
+    <%= form.text_field :content, 
+        placeholder: "Add item...", 
+        class: "w-full pl-3 pr-10 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-shadow", 
+        autocomplete: "off" %>
+    
+    <%= form.submit "+", class: "absolute right-1.5 top-1.5 bottom-1.5 bg-slate-100 text-slate-500 hover:bg-indigo-500 hover:text-white px-3 rounded-md transition-colors duration-200 font-medium cursor-pointer text-sm flex items-center justify-center p-0 h-auto" %>
+  </div>
+<% end %>

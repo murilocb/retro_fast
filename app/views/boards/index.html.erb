@@ -1,0 +1,79 @@
+<% content_for :title, "RetroFast Dashboard" %>
+
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+  <div class="text-center mb-16">
+    <h1 class="text-4xl font-extrabold text-slate-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+      RetroFast
+    </h1>
+    <p class="mt-5 max-w-xl mx-auto text-xl text-slate-500">
+      Simple, fast, and real-time retrospectives for high-performing teams.
+    </p>
+    <div class="mt-8 flex justify-center">
+      <%= link_to new_board_path, class: "inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1" do %>
+        🚀 Start New Board
+      <% end %>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-200 pt-12">
+    <h2 class="text-2xl font-bold text-slate-900 mb-8">Recent Boards</h2>
+    
+    <% if @boards.any? %>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <% @boards.each do |board| %>
+          <div class="relative group bg-white p-6 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-500 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-indigo-300 transition-all duration-200">
+            <div>
+              <span class="rounded-lg inline-flex p-3 bg-indigo-50 text-indigo-700 ring-4 ring-white">
+                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </span>
+            </div>
+            <div class="mt-8">
+              <h3 class="text-lg font-medium">
+                <%= link_to board, class: "focus:outline-none" do %>
+                  <span class="absolute inset-0" aria-hidden="true"></span>
+                  <%= board.title %>
+                <% end %>
+              </h3>
+              <p class="mt-2 text-sm text-slate-500">
+                Created <%= time_ago_in_words(board.created_at) %> ago • <%= board.cards.count %> cards
+              </p>
+            </div>
+            <div class="absolute top-6 right-6 flex items-center space-x-2">
+              <span class="text-slate-300 group-hover:text-indigo-400 transition-colors pointer-events-none">
+                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20 4h1a1 1 0 00-1-1v1zm-1 12a1 1 0 102 0h-2zM8 3a1 1 0 000 2V3zM3.293 19.293a1 1 0 101.414 1.414l-1.414-1.414zM19 4v12h2V4h-2zm1-1H8v2h12V3zm-.707.293l-16 16 1.414 1.414 16-16-1.414-1.414z" />
+                </svg>
+              </span>
+            </div>
+            
+            <div class="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+              <%= button_to board, method: :delete, class: "text-slate-400 hover:text-red-500 bg-white rounded-full p-2 shadow-sm border border-slate-200 hover:border-red-200 hover:bg-red-50 transition-colors", title: "Delete Board", data: { turbo_confirm: "Are you sure you want to delete this board?" } do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-slate-900">No boards</h3>
+        <p class="mt-1 text-sm text-slate-500">Get started by creating a new retrospective board.</p>
+        <div class="mt-6">
+          <%= link_to new_board_path, class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" do %>
+            <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+            </svg>
+            New Board
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

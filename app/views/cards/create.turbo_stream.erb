@@ -1,0 +1,5 @@
+<%= turbo_stream.append "#{params[:card][:kind]}_cards" do %>
+  <%= render "cards/card", card: @card %>
+<% end %>
+
+<%= turbo_stream.replace "new_card_#{params[:card][:kind]}", partial: "cards/form", locals: { board: @board, kind: params[:card][:kind] } %>

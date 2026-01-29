@@ -1,0 +1,33 @@
+<%= form_with(model: board, class: "space-y-6") do |form| %>
+  <% if board.errors.any? %>
+    <div class="bg-red-50 text-red-700 px-4 py-3 rounded-md mb-6 border border-red-200 animate-in fade-in slide-in-from-top-2">
+      <h2 class="font-bold mb-1"><%= pluralize(board.errors.count, "error") %> prohibited this board from being saved:</h2>
+      <ul class="list-disc ml-5 text-sm">
+        <% board.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <%= form.text_field :title, class: "block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm h-10 px-3", placeholder: "e.g. Sprint 42 Retrospective", autofocus: true, autocomplete: "off" %>
+  </div>
+
+  <div>
+    <%= form.label :slug, "Slug (URL)", class: "block text-sm font-medium text-slate-700 mb-1" %>
+    <div class="mt-1 flex rounded-md shadow-sm">
+      <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-slate-300 bg-slate-50 text-slate-500 sm:text-sm">
+        /boards/
+      </span>
+      <%= form.text_field :slug, class: "flex-1 block w-full rounded-none rounded-r-md border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm h-10 px-3", placeholder: "optional-custom-slug" %>
+    </div>
+    <p class="mt-1 text-xs text-slate-500">Leave blank to generate automatically from title.</p>
+  </div>
+
+  <div class="pt-4 flex items-center justify-between border-t border-slate-100 mt-6">
+    <%= link_to "Cancel", boards_path, class: "text-slate-600 hover:text-slate-900 text-sm font-medium transition-colors" %>
+    <%= form.submit class: "inline-flex justify-center rounded-md border border-transparent bg-indigo-600 py-2.5 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer transition-all transform hover:-translate-y-0.5" %>
+  </div>
+<% end %>

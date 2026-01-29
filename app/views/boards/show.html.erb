@@ -1,0 +1,23 @@
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+  <%= turbo_stream_from @board %>
+
+  <div class="mb-10 flex justify-between items-end border-b border-slate-200 pb-6">
+    <div>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight"><%= @board.title %></h1>
+      <p class="text-slate-500 mt-2 flex items-center gap-2" data-controller="clipboard" data-clipboard-feedback-text-value="Link Copied!">
+        <button data-action="clipboard#copy" data-clipboard-button-target="button" class="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 text-sm font-medium transition-all text-slate-600 hover:text-indigo-600 cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span>Share this board</span>
+          <svg class="w-4 h-4 opacity-50 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+        </button>
+      </p>
+    </div>
+    <%= link_to "← Back to Boards", boards_path, class: "text-indigo-600 hover:text-indigo-800 font-medium transition-colors" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div id="happy_cards_section"><%= render "column", title: "Wait, what?", kind: "happy", board: @board, cards: @board.cards.happy %></div>
+    <div id="sad_cards_section"><%= render "column", title: "Stop doing", kind: "sad", board: @board, cards: @board.cards.sad %></div>
+    <div id="action_cards_section"><%= render "column", title: "Action items", kind: "action", board: @board, cards: @board.cards.action %></div>
+  </div>
+</div>

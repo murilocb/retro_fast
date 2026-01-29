@@ -1,0 +1,22 @@
+<% content_for :title, "Editing Board" %>
+
+<div class="min-h-[60vh] flex flex-col justify-center items-center py-12 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h2 class="mt-6 text-center text-3xl font-extrabold text-slate-900">
+      Settings
+    </h2>
+    <p class="mt-2 text-center text-sm text-slate-600">
+      Update board details
+    </p>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow-lg sm:rounded-xl sm:px-10 border border-slate-100">
+      <%= render "form", board: @board %>
+    </div>
+    
+    <div class="mt-6 text-center">
+       <%= button_to "Delete this board", @board, method: :delete, class: "text-sm text-red-500 hover:text-red-700 font-medium", data: { turbo_confirm: "Are you sure? This will delete all cards." } %>
+    </div>
+  </div>
+</div>
